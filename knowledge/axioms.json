@@ -1,0 +1,221 @@
+{
+    "ranges": {
+        "age": {
+            "min": 18.0,
+            "max": 103.0,
+            "ontology_mapping": "SNOMED:Age"
+        },
+        "heart_rate": {
+            "min": 30.0,
+            "max": 165.0,
+            "ontology_mapping": "SNOMED:Heart_Rate"
+        },
+        "mean_arterial_pressure": {
+            "min": 37.5,
+            "max": 147.0,
+            "ontology_mapping": "SNOMED:Mean_Arterial_Pressure"
+        },
+        "systolic_bp": {
+            "min": 60.0,
+            "max": 220.0,
+            "ontology_mapping": "SNOMED:Systolic_Blood_Pressure"
+        },
+        "resp_rate": {
+            "min": 8.0,
+            "max": 45.0,
+            "ontology_mapping": "SNOMED:Respiratory_Rate"
+        },
+        "spo2": {
+            "min": 67.0,
+            "max": 100.0,
+            "ontology_mapping": "SNOMED:Oxygen_Saturation"
+        },
+        "temperature": {
+            "min": 31.2,
+            "max": 40.0,
+            "ontology_mapping": "SNOMED:Body_Temperature"
+        },
+        "lactate": {
+            "min": 0.2,
+            "max": 100.0,
+            "ontology_mapping": "SNOMED:Lactate_Level"
+        },
+        "creatinine": {
+            "min": 0.025,
+            "max": 35.0,
+            "ontology_mapping": "SNOMED:Creatinine"
+        },
+        "hemoglobin": {
+            "min": 3.6,
+            "max": 20.0,
+            "ontology_mapping": "SNOMED:Hemoglobin"
+        },
+        "bicarbonate": {
+            "min": 6.65,
+            "max": 49.0,
+            "ontology_mapping": "SNOMED:Bicarbonate"
+        }
+    },
+    "disjoint_sets": {
+        "Hemodynamically_Stable_vs_Shock": [
+            {
+                "label": "Hemodynamically_Stable",
+                "description": "Clinical state with good perfusion - HIGH MAP, normal lactate, normal HR",
+                "conditions": [
+                    {
+                        "feature": "mean_arterial_pressure",
+                        "threshold": 65.0,
+                        "direction": "gt",
+                        "description": "MAP > 65 mmHg indicates adequate perfusion"
+                    },
+                    {
+                        "feature": "lactate",
+                        "threshold": 2.0,
+                        "direction": "lt",
+                        "description": "Lactate < 2 mmol/L indicates good tissue perfusion"
+                    },
+                    {
+                        "feature": "heart_rate",
+                        "threshold": 100.0,
+                        "direction": "lt",
+                        "description": "HR < 100 bpm indicates no compensatory tachycardia"
+                    }
+                ]
+            },
+            {
+                "label": "Septic_Shock",
+                "description": "Shock state with tissue hypoperfusion - LOW MAP, HIGH lactate",
+                "conditions": [
+                    {
+                        "feature": "mean_arterial_pressure",
+                        "threshold": 65.0,
+                        "direction": "lt",
+                        "description": "MAP < 65 mmHg indicates inadequate perfusion"
+                    },
+                    {
+                        "feature": "lactate",
+                        "threshold": 4.0,
+                        "direction": "gt",
+                        "description": "Lactate > 4 mmol/L indicates tissue hypoxia"
+                    }
+                ]
+            }
+        ],
+        "Compensated_vs_Decompensated_Respiratory": [
+            {
+                "label": "Compensated_Respiratory",
+                "description": "Good oxygenation with normal respiratory rate",
+                "conditions": [
+                    {
+                        "feature": "spo2",
+                        "threshold": 95.0,
+                        "direction": "gt",
+                        "description": "SpO2 > 95% indicates good oxygenation"
+                    },
+                    {
+                        "feature": "resp_rate",
+                        "threshold": 20.0,
+                        "direction": "lt",
+                        "description": "RR < 20 breaths/min indicates no respiratory distress"
+                    }
+                ]
+            },
+            {
+                "label": "Respiratory_Distress",
+                "description": "Poor oxygenation or rapid breathing - hypoxic state",
+                "conditions": [
+                    {
+                        "feature": "spo2",
+                        "threshold": 90.0,
+                        "direction": "lt",
+                        "description": "SpO2 < 90% indicates hypoxemia"
+                    },
+                    {
+                        "feature": "resp_rate",
+                        "threshold": 25.0,
+                        "direction": "gt",
+                        "description": "RR > 25 breaths/min indicates compensatory tachypnea"
+                    }
+                ]
+            }
+        ],
+        "Renal_Function_Normal_vs_Acute_Injury": [
+            {
+                "label": "Normal_Renal_Function",
+                "description": "Preserved kidney function with low creatinine",
+                "conditions": [
+                    {
+                        "feature": "creatinine",
+                        "threshold": 1.5,
+                        "direction": "lt",
+                        "description": "Creatinine < 1.5 mg/dL indicates normal renal function"
+                    }
+                ]
+            },
+            {
+                "label": "Acute_Kidney_Injury",
+                "description": "Impaired kidney function with elevated creatinine",
+                "conditions": [
+                    {
+                        "feature": "creatinine",
+                        "threshold": 3.0,
+                        "direction": "gt",
+                        "description": "Creatinine > 3.0 mg/dL indicates severe renal dysfunction"
+                    }
+                ]
+            }
+        ],
+        "Normothermic_vs_Fever": [
+            {
+                "label": "Normothermic",
+                "description": "Normal body temperature - no infection",
+                "conditions": [
+                    {
+                        "feature": "temperature",
+                        "threshold": 37.5,
+                        "direction": "lt",
+                        "description": "Temperature < 37.5°C indicates normothermia"
+                    }
+                ]
+            },
+            {
+                "label": "Fever",
+                "description": "Elevated temperature - possible infection",
+                "conditions": [
+                    {
+                        "feature": "temperature",
+                        "threshold": 38.5,
+                        "direction": "gt",
+                        "description": "Temperature > 38.5°C indicates fever"
+                    }
+                ]
+            }
+        ],
+        "Anemia_vs_Normal_Hemoglobin": [
+            {
+                "label": "Normal_Hemoglobin",
+                "description": "Adequate oxygen carrying capacity",
+                "conditions": [
+                    {
+                        "feature": "hemoglobin",
+                        "threshold": 10.0,
+                        "direction": "gt",
+                        "description": "Hemoglobin > 10 g/dL indicates no severe anemia"
+                    }
+                ]
+            },
+            {
+                "label": "Severe_Anemia",
+                "description": "Reduced oxygen carrying capacity",
+                "conditions": [
+                    {
+                        "feature": "hemoglobin",
+                        "threshold": 7.0,
+                        "direction": "lt",
+                        "description": "Hemoglobin < 7 g/dL indicates severe anemia requiring transfusion"
+                    }
+                ]
+            }
+        ]
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "categorical": [
+        "gender"
+    ],
+    "continuous": [
+        "age",
+        "heart_rate",
+        "mean_arterial_pressure",
+        "systolic_bp",
+        "resp_rate",
+        "spo2",
+        "temperature",
+        "lactate",
+        "creatinine",
+        "hemoglobin",
+        "bicarbonate"
+    ],
+    "targets": [
+        "y_vaso",
+        "y_vent"
+    ]
+}
