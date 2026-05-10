@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://example.org/medical_ontology.owl#"
+     xml:base="http://example.org/medical_ontology.owl"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://example.org/medical_ontology.owl">
+        <owl:imports rdf:resource="file://knowledge/cmo.owl"/>
+    </owl:Ontology>
+    
+    <owl:Class rdf:about="#ClinicalState"/>
+    <owl:Class rdf:about="#ClinicalFeature"/>
+    
+    <owl:DatatypeProperty rdf:about="#has_map">
+        <rdfs:domain rdf:resource="#ClinicalFeature"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+    
+    <owl:DatatypeProperty rdf:about="#has_lactate">
+        <rdfs:domain rdf:resource="#ClinicalFeature"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+    
+    <owl:Class rdf:about="#Stable">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="#ClinicalState"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="#has_map"/>
+                        <owl:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#float">70.0</owl:minInclusive>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="#has_lactate"/>
+                        <owl:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#float">2.0</owl:maxInclusive>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+    <owl:Class rdf:about="#Septic_Shock">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="#ClinicalState"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="#has_map"/>
+                        <owl:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#float">65.0</owl:maxInclusive>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="#has_lactate"/>
+                        <owl:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.0</owl:minInclusive>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+    <owl:AllDisjointClasses>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="#Stable"/>
+            <rdf:Description rdf:about="#Septic_Shock"/>
+        </owl:members>
+    </owl:AllDisjointClasses>
+</rdf:RDF>

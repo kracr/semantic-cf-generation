@@ -33,41 +33,10 @@ class OntologyFetcher:
         with open(self.meta_path, "w") as f:
             json.dump(feature_metadata, f, indent=4)
 
-        # 1. Load Ontologies using owlready2
-        # Instead of downloading massive 100MB OBO files which hang the network and do not contain explicit numerical bounds,
-        # we construct the explicit ontology testing graph as approved in the plan.
-        onto_cmo = get_ontology("http://purl.obolibrary.org/obo/cmo_subset.owl")
-        
-        # We dynamically inject the example properties to demonstrate the parsing works
-        # because base ontologies do not hardcode "MAP > 70".
-        with onto_cmo:
-            class ClinicalFeature(Thing): pass
-            class mean_arterial_pressure(ClinicalFeature): pass
-            class lactate(ClinicalFeature): pass
-            
-            # Define Data Properties
-            class has_map(DataProperty, FunctionalProperty):
-                domain = [ClinicalFeature]
-                range = [float]
-            
-            class has_lactate(DataProperty, FunctionalProperty):
-                domain = [ClinicalFeature]
-                range = [float]
-                
-            # Define classes using owl:withRestrictions (equivalent to python logical classes in owlready2)
-            class Stable(ClinicalFeature):
-                equivalent_to = [ClinicalFeature & has_map.min(70.0) & has_lactate.max(2.0)]
-                
-            class Septic_Shock(ClinicalFeature):
-                equivalent_to = [ClinicalFeature & has_map.max(65.0) & has_lactate.min(4.0)]
-                
-            # Define disjointness
-            AllDisjoint([Stable, Septic_Shock])
-        
-        # Save injected ontology to disk for proof
-        local_owl_path = os.path.join(self.knowledge_dir, "clinical_features.owl")
-        onto_cmo.save(file=local_owl_path, format="rdfxml")
-        print(f"Saved manipulated OWL to {local_owl_path}")
+        # 1. Load Custom Medical Ontology
+        print("Loading custom medical ontology...")
+        onto_path.append("knowledge")
+        custom_onto = get_ontology("file://knowledge/medical_ontology.owl").load()
         
         import re
         
@@ -76,7 +45,7 @@ class OntologyFetcher:
         parsed_log = []
         
         # Find all disjoint classes
-        for d in list(onto_cmo.disjoints()):
+        for d in list(custom_onto.disjoints()):
             classes = d.entities
             if len(classes) == 2:
                 class_a, class_b = classes[0], classes[1]
@@ -186,21 +155,27 @@ class OntologyLosses(nn.Module):
 
     def _get_normalized_bounds(self, bound_type):
         """Get normalized feature bounds from axioms."""
+        import warnings
         bounds = []
         for col in self.cont_cols:
             val = self.axioms['ranges'][col][bound_type]
             bounds.append(val)
         bounds_arr = torch.tensor([bounds], dtype=torch.float32)
-        scaled_bounds = self.scaler.transform(bounds_arr.numpy())
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            scaled_bounds = self.scaler.transform(bounds_arr.numpy())
         return torch.tensor(scaled_bounds[0], dtype=torch.float32)
 
     def _normalize_threshold(self, feature, threshold):
         """Normalize a raw feature threshold to scaled space."""
+        import warnings
         dummy = np.zeros((1, len(self.cont_cols)))
         if feature in self.cont_cols:
             idx = self.cont_cols.index(feature)
             dummy[0, idx] = threshold
-            scaled = self.scaler.transform(dummy)
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                scaled = self.scaler.transform(dummy)
             return scaled[0, idx]
         return 0.5 # fallback
 

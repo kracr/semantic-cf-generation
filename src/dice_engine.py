@@ -29,6 +29,8 @@ class SCEDiCEEngine:
         # Default weights - can be tuned for different objectives
         self.w = weights if weights else [1.0, 0.5, 0.1, 5.0, 5.0]
         self.feature_weights = feature_weights
+        self.immutable_indices = None
+
 
     def _proximity_loss(self, x, x_prime):
         """Inverse-MAD weighted L1 distance: penalizes CFs far from query instance."""
@@ -113,6 +115,12 @@ class SCEDiCEEngine:
             with torch.no_grad():
                 if cat_dim > 0:
                     x_prime.data[:, :cat_dim] = torch.clamp(x_prime.data[:, :cat_dim], 0.0, 1.0)
+                
+                # Enforce immutability for strict features (e.g. age, gender)
+                if self.immutable_indices is not None:
+                    for idx in self.immutable_indices:
+                        x_prime.data[:, idx] = x.data[0, idx]
+
             
             # Compute loss components
             l_val = self._validity_loss(x_prime, target_class)
@@ -142,6 +150,10 @@ class SCEDiCEEngine:
             # Clamp after step
             with torch.no_grad():
                 x_prime.data.clamp_(0.0, 1.0)
+                if self.immutable_indices is not None:
+                    for idx in self.immutable_indices:
+                        x_prime.data[:, idx] = x.data[0, idx]
+
             
             # Record history
             loss_history["validity"].append(float(l_val))

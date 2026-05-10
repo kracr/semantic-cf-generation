@@ -10,6 +10,11 @@ from interpret.glassbox import ExplainableBoostingClassifier
 import pickle
 import os
 import json
+import warnings
+warnings.filterwarnings('ignore', category=UserWarning)
+
+from ontology_engine import OntologyLosses
+from cfvae import CFVAE, train_cfvae, train_cfvae_baseline
 
 class SurrogateMLP(nn.Module):
     def __init__(self, input_dim):
@@ -140,7 +145,13 @@ def train_models(target_name):
         
     torch.save(mlp.state_dict(), f"models/mlp_{target_name}.pt")
     
-    # Save preprocessing objects and feature stats
+    # 3. Train CFVAE Benchmark
+    print("Training CFVAE Benchmark...")
+    cfvae = CFVAE(input_dim)
+    # We need to initialize OntologyLosses for the CFVAE training loop
+    # We use a dummy preprocessor path just to init, but since preprocessor might not exist yet, 
+    # we first save it, then init OntologyLosses, then train CFVAE.
+    
     with open(f"models/preprocessor_{target_name}.pkl", "wb") as f:
         pickle.dump({
             "scaler": scaler, 
@@ -151,7 +162,17 @@ def train_models(target_name):
         }, f)
         
     np.save(f"models/X_train_processed_{target_name}.npy", X_train)
-        
+    
+    ontology_losses = OntologyLosses(preprocessor_path=f"models/preprocessor_{target_name}.pkl")
+    train_cfvae(cfvae, loader, mlp, ontology_losses, target_class=1.0, epochs=20)
+    torch.save(cfvae.state_dict(), f"models/cfvae_{target_name}.pt")
+
+    # 4. Train Baseline CFVAE (without ontology losses, for comparison)
+    print("Training Baseline CFVAE (no ontology losses)...")
+    cfvae_baseline = CFVAE(input_dim)
+    train_cfvae_baseline(cfvae_baseline, loader, mlp, target_class=1.0, epochs=20)
+    torch.save(cfvae_baseline.state_dict(), f"models/cfvae_baseline_{target_name}.pt")
+
     print(f"Saved models and preprocessors to models/")
 
 if __name__ == "__main__":

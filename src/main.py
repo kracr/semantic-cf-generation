@@ -8,10 +8,13 @@ import matplotlib.pyplot as plt
 import dice_ml
 import time
 from scipy.stats import gaussian_kde
+import warnings
+warnings.filterwarnings('ignore', category=UserWarning)
 
 from train_models import SurrogateMLP, load_and_preprocess
 from ontology_engine import OntologyLosses
 from dice_engine import SCEDiCEEngine
+from cfvae import CFVAE, generate_counterfactual, generate_counterfactual_baseline
 
 def setup_dice_ml(df, cont_cols, target_name, ebm_model):
     d = dice_ml.Data(dataframe=df, continuous_features=cont_cols, outcome_name=target_name)
@@ -98,12 +101,22 @@ def main(target_name="y_vaso"):
     ontology_losses = OntologyLosses(preprocessor_path=f"models/preprocessor_{target_name}.pkl")
     sce = SCEDiCEEngine(mlp, ontology_losses, feature_weights=feature_weights_t)
     
+    feature_names = list(encoder.get_feature_names_out(cat_cols)) + cont_cols
+    
+    # Identify immutable features to freeze
+    immutable_indices = []
+    for i, fname in enumerate(feature_names):
+        if "gender" in fname or fname == "age":
+            immutable_indices.append(i)
+    sce.immutable_indices = immutable_indices
+    
+    features_to_vary = [f for f in feature_names if not ("gender" in f or f == "age")]
+
+    
     preds_mlp = (mlp(torch.FloatTensor(X_processed)) > 0.5).numpy().flatten()
     tn_indices = np.where((y == 0) & (preds_mlp == 0))[0]
     np.random.seed(42)
     sample_indices = np.random.choice(tn_indices, size=4, replace=False)
-    
-    feature_names = list(encoder.get_feature_names_out(cat_cols)) + cont_cols
     
     df_processed = pd.DataFrame(X_processed, columns=feature_names)
     df_processed[target_name] = y
@@ -130,7 +143,7 @@ def main(target_name="y_vaso"):
         query_df = df_processed.iloc[idx:idx+1].drop(columns=[target_name])
         start_time = time.time()
         try:
-            dice_exp = baseline_dice.generate_counterfactuals(query_df, total_CFs=1, desired_class="opposite", features_to_vary=feature_names)
+            dice_exp = baseline_dice.generate_counterfactuals(query_df, total_CFs=1, desired_class="opposite", features_to_vary=features_to_vary)
             dice_time_ms = (time.time() - start_time) * 1000
             cf_dice = dice_exp.cf_examples_list[0].final_cfs_df.drop(columns=[target_name]).values[0]
             
@@ -224,6 +237,104 @@ def main(target_name="y_vaso"):
             f.write(df_trans.to_markdown(index=False))
             f.write("\n\n")
 
+def cfvae_comparison(target_name="y_vaso"):
+    """Compare CFVAE with ontology losses vs baseline CFVAE without them."""
+    print(f"\nCFVAE Comparison for {target_name}...")
+    
+    df, meta = load_and_preprocess()
+    cat_cols = meta["categorical"]
+    cont_cols = meta["continuous"]
+    
+    with open(f"models/preprocessor_{target_name}.pkl", 'rb') as f:
+        prep = pickle.load(f)
+        scaler = prep['scaler']
+        encoder = prep['encoder']
+        inverse_mads = prep.get('inverse_mads', np.ones(len(cont_cols)))
+    
+    X_raw = df[cat_cols + cont_cols]
+    y = df[target_name].values
+    X_cont_scaled = scaler.transform(X_raw[cont_cols])
+    X_cat_encoded = encoder.transform(X_raw[cat_cols])
+    X_processed = np.hstack((X_cat_encoded, X_cont_scaled))
+    
+    input_dim = X_processed.shape[1]
+    cat_dim = X_cat_encoded.shape[1]
+    
+    feature_names = list(encoder.get_feature_names_out(cat_cols)) + cont_cols
+    
+    # Identify immutable features
+    immutable_indices = []
+    for i, fname in enumerate(feature_names):
+        if "gender" in fname or fname == "age":
+            immutable_indices.append(i)
+    
+    mlp = SurrogateMLP(input_dim)
+    mlp.load_state_dict(torch.load(f"models/mlp_{target_name}.pt", weights_only=True))
+    mlp.eval()
+    
+    ontology_losses = OntologyLosses(preprocessor_path=f"models/preprocessor_{target_name}.pkl")
+    
+    # Load both CFVAEs
+    cfvae_enhanced = CFVAE(input_dim)
+    cfvae_enhanced.load_state_dict(torch.load(f"models/cfvae_{target_name}.pt", weights_only=True))
+    
+    cfvae_base = CFVAE(input_dim)
+    cfvae_base.load_state_dict(torch.load(f"models/cfvae_baseline_{target_name}.pt", weights_only=True))
+    
+    # Pick same patients as the main evaluation
+    preds_mlp = (mlp(torch.FloatTensor(X_processed)) > 0.5).numpy().flatten()
+    tn_indices = np.where((y == 0) & (preds_mlp == 0))[0]
+    np.random.seed(42)
+    sample_indices = np.random.choice(tn_indices, size=4, replace=False)
+    
+    results = []
+    for idx in sample_indices:
+        print(f"  CFVAE comparison for Patient {idx}...")
+        x_orig = torch.FloatTensor(X_processed[idx:idx+1])
+        
+        # Enhanced CFVAE (with ontology losses)
+        cf_enh, pred_enh, ovs_enh = generate_counterfactual(
+            cfvae_enhanced, mlp, ontology_losses, x_orig, immutable_indices=immutable_indices
+        )
+        
+        # Baseline CFVAE (without ontology losses)
+        cf_base, pred_base, ovs_base = generate_counterfactual_baseline(
+            cfvae_base, mlp, ontology_losses, x_orig, immutable_indices=immutable_indices
+        )
+        
+        enh_validity = int(float(pred_enh[0][0]) >= 0.5)
+        base_validity = int(float(pred_base[0][0]) >= 0.5)
+        
+        orig_np = X_processed[idx]
+        enh_l1 = float(np.sum(np.abs(orig_np - cf_enh.numpy()[0])))
+        base_l1 = float(np.sum(np.abs(orig_np - cf_base.numpy()[0])))
+        enh_sparsity = int(np.sum(np.abs(orig_np - cf_enh.numpy()[0]) > 1e-4))
+        base_sparsity = int(np.sum(np.abs(orig_np - cf_base.numpy()[0]) > 1e-4))
+        
+        results.append({
+            "target": target_name,
+            "patient_idx": int(idx),
+            "enhanced_validity": enh_validity,
+            "baseline_validity": base_validity,
+            "enhanced_ovs": float(ovs_enh),
+            "baseline_ovs": float(ovs_base),
+            "enhanced_l1": enh_l1,
+            "baseline_l1": base_l1,
+            "enhanced_sparsity": enh_sparsity,
+            "baseline_sparsity": base_sparsity
+        })
+    
+    df_res = pd.DataFrame(results)
+    csv_path = f"outputs/cfvae_comparison_{target_name}.csv"
+    df_res.to_csv(csv_path, index=False)
+    print(f"  Saved CFVAE comparison to {csv_path}")
+    
+    with open('report/report.md', 'a') as f:
+        f.write(f"\n## CFVAE Comparison for {target_name}\n\n")
+        f.write("Enhanced CFVAE (with Range + Disjointness losses) vs Baseline CFVAE (without them):\n\n")
+        f.write(df_res.to_markdown(index=False))
+        f.write("\n\n")
+
 if __name__ == "__main__":
     os.makedirs('report', exist_ok=True)
     with open('report/report.md', 'w') as f:
@@ -232,3 +343,5 @@ if __name__ == "__main__":
 
     main("y_vaso")
     main("y_vent")
+    cfvae_comparison("y_vaso")
+    cfvae_comparison("y_vent")
