@@ -1,0 +1,916 @@
+@prefix : <http://www.semanticweb.org/varshithareddy/ontologies/2026/10/untitled-ontology-8/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/varshithareddy/ontologies/2026/10/untitled-ontology-8/> .
+
+<http://example.org/credit> rdf:type owl:Ontology .
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://example.org/credit/hasAge
+<http://example.org/credit/hasAge> rdf:type owl:DatatypeProperty ,
+                                            owl:FunctionalProperty ;
+                                   rdfs:domain <http://example.org/credit/Person> ;
+                                   rdfs:range [ rdf:type rdfs:Datatype ;
+                                                owl:onDatatype xsd:integer ;
+                                                owl:withRestrictions ( [ xsd:minInclusive 0
+                                                                       ]
+                                                                     )
+                                              ] .
+
+
+###  http://example.org/credit/hasBalance
+<http://example.org/credit/hasBalance> rdf:type owl:DatatypeProperty ;
+                                       rdfs:subPropertyOf owl:topDataProperty ;
+                                       rdf:type owl:FunctionalProperty ;
+                                       rdfs:domain <http://example.org/credit/CheckingAccount> ;
+                                       rdfs:range xsd:decimal .
+
+
+###  http://example.org/credit/hasCheckingOrdinal
+<http://example.org/credit/hasCheckingOrdinal> rdf:type owl:DatatypeProperty ,
+                                                        owl:FunctionalProperty ;
+                                               rdfs:range [ rdf:type rdfs:Datatype ;
+                                                            owl:onDatatype xsd:integer ;
+                                                            owl:withRestrictions ( [ xsd:minInclusive 1
+                                                                                   ]
+                                                                                   [ xsd:maxInclusive 3
+                                                                                   ]
+                                                                                 )
+                                                          ] .
+
+
+###  http://example.org/credit/hasCreditAmount
+<http://example.org/credit/hasCreditAmount> rdf:type owl:DatatypeProperty ,
+                                                     owl:FunctionalProperty ;
+                                            rdfs:domain <http://example.org/credit/CreditApplication> ;
+                                            rdfs:range [ rdf:type rdfs:Datatype ;
+                                                         owl:onDatatype xsd:decimal ;
+                                                         owl:withRestrictions ( [ xsd:minExclusive 0
+                                                                                ]
+                                                                              )
+                                                       ] .
+
+
+###  http://example.org/credit/hasDurationMonths
+<http://example.org/credit/hasDurationMonths> rdf:type owl:DatatypeProperty ,
+                                                       owl:FunctionalProperty ;
+                                              rdfs:domain <http://example.org/credit/CreditApplication> ;
+                                              rdfs:range [ rdf:type rdfs:Datatype ;
+                                                           owl:onDatatype xsd:integer ;
+                                                           owl:withRestrictions ( [ xsd:minInclusive 1
+                                                                                  ]
+                                                                                )
+                                                         ] .
+
+
+###  http://example.org/credit/hasEmploymentOrdinal
+<http://example.org/credit/hasEmploymentOrdinal> rdf:type owl:DatatypeProperty ,
+                                                          owl:FunctionalProperty ;
+                                                 rdfs:range [ rdf:type rdfs:Datatype ;
+                                                              owl:onDatatype xsd:integer ;
+                                                              owl:withRestrictions ( [ xsd:minInclusive 1
+                                                                                     ]
+                                                                                     [ xsd:maxInclusive 5
+                                                                                     ]
+                                                                                   )
+                                                            ] .
+
+
+###  http://example.org/credit/hasEmploymentYears
+<http://example.org/credit/hasEmploymentYears> rdf:type owl:DatatypeProperty ;
+                                               rdfs:subPropertyOf owl:topDataProperty ;
+                                               rdf:type owl:FunctionalProperty ;
+                                               rdfs:domain <http://example.org/credit/Applicant> ;
+                                               rdfs:range [ rdf:type rdfs:Datatype ;
+                                                            owl:onDatatype xsd:decimal ;
+                                                            owl:withRestrictions ( [ xsd:minInclusive 0
+                                                                                   ]
+                                                                                 )
+                                                          ] .
+
+
+###  http://example.org/credit/hasInstallmentRate
+<http://example.org/credit/hasInstallmentRate> rdf:type owl:DatatypeProperty ,
+                                                        owl:FunctionalProperty ;
+                                               rdfs:domain <http://example.org/credit/CreditApplication> ;
+                                               rdfs:range [ rdf:type rdfs:Datatype ;
+                                                            owl:onDatatype xsd:decimal ;
+                                                            owl:withRestrictions ( [ xsd:minExclusive 0
+                                                                                   ]
+                                                                                   [ xsd:maxInclusive 100
+                                                                                   ]
+                                                                                 )
+                                                          ] .
+
+
+###  http://example.org/credit/hasNumDependents
+<http://example.org/credit/hasNumDependents> rdf:type owl:DatatypeProperty ,
+                                                      owl:FunctionalProperty ;
+                                             rdfs:domain <http://example.org/credit/Person> ;
+                                             rdfs:range xsd:nonNegativeInteger .
+
+
+###  http://example.org/credit/hasNumExistingCredits
+<http://example.org/credit/hasNumExistingCredits> rdf:type owl:DatatypeProperty ;
+                                                  rdfs:subPropertyOf owl:topDataProperty ;
+                                                  rdf:type owl:FunctionalProperty ;
+                                                  rdfs:domain <http://example.org/credit/CreditApplication> ;
+                                                  rdfs:range [ rdf:type rdfs:Datatype ;
+                                                               owl:onDatatype xsd:integer ;
+                                                               owl:withRestrictions ( [ xsd:minInclusive 1
+                                                                                      ]
+                                                                                      [ xsd:maxInclusive 4
+                                                                                      ]
+                                                                                    )
+                                                             ] .
+
+
+###  http://example.org/credit/hasPresentResidence
+<http://example.org/credit/hasPresentResidence> rdf:type owl:DatatypeProperty ;
+                                                rdfs:subPropertyOf owl:topDataProperty ;
+                                                rdf:type owl:FunctionalProperty ;
+                                                rdfs:domain <http://example.org/credit/Applicant> ;
+                                                rdfs:range [ rdf:type rdfs:Datatype ;
+                                                             owl:onDatatype xsd:integer ;
+                                                             owl:withRestrictions ( [ xsd:minInclusive 1
+                                                                                    ]
+                                                                                    [ xsd:maxInclusive 4
+                                                                                    ]
+                                                                                  )
+                                                           ] .
+
+
+###  http://example.org/credit/hasSavings
+<http://example.org/credit/hasSavings> rdf:type owl:DatatypeProperty ;
+                                       rdfs:subPropertyOf owl:topDataProperty ;
+                                       rdf:type owl:FunctionalProperty ;
+                                       rdfs:domain <http://example.org/credit/Applicant> ;
+                                       rdfs:range [ rdf:type rdfs:Datatype ;
+                                                    owl:onDatatype xsd:decimal ;
+                                                    owl:withRestrictions ( [ xsd:minInclusive 0
+                                                                           ]
+                                                                         )
+                                                  ] .
+
+
+###  http://example.org/credit/hasSavingsOrdinal
+<http://example.org/credit/hasSavingsOrdinal> rdf:type owl:DatatypeProperty ,
+                                                       owl:FunctionalProperty ;
+                                              rdfs:range [ rdf:type rdfs:Datatype ;
+                                                           owl:onDatatype xsd:integer ;
+                                                           owl:withRestrictions ( [ xsd:minInclusive 1
+                                                                                  ]
+                                                                                  [ xsd:maxInclusive 4
+                                                                                  ]
+                                                                                )
+                                                         ] .
+
+
+###  http://example.org/credit/hasTelephone
+<http://example.org/credit/hasTelephone> rdf:type owl:DatatypeProperty ;
+                                         rdfs:subPropertyOf owl:topDataProperty ;
+                                         rdf:type owl:FunctionalProperty ;
+                                         rdfs:domain <http://example.org/credit/Applicant> ;
+                                         rdfs:range xsd:boolean .
+
+
+###  http://example.org/credit/isForeignWorker
+<http://example.org/credit/isForeignWorker> rdf:type owl:DatatypeProperty ;
+                                            rdfs:subPropertyOf owl:topDataProperty ;
+                                            rdf:type owl:FunctionalProperty ;
+                                            rdfs:domain <http://example.org/credit/Applicant> ;
+                                            rdfs:range xsd:boolean .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://example.org/credit/Adult
+<http://example.org/credit/Adult> rdf:type owl:Class ;
+                                  owl:equivalentClass [ owl:intersectionOf ( <http://example.org/credit/Person>
+                                                                             [ rdf:type owl:Restriction ;
+                                                                               owl:onProperty <http://example.org/credit/hasAge> ;
+                                                                               owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                    owl:onDatatype xsd:integer ;
+                                                                                                    owl:withRestrictions ( [ xsd:minInclusive 18
+                                                                                                                           ]
+                                                                                                                         )
+                                                                                                  ]
+                                                                             ]
+                                                                           ) ;
+                                                        rdf:type owl:Class
+                                                      ] ;
+                                  rdfs:subClassOf <http://example.org/credit/Person> ;
+                                  owl:disjointWith <http://example.org/credit/Minor> .
+
+
+###  http://example.org/credit/AllPaidAtThisBank
+<http://example.org/credit/AllPaidAtThisBank> rdf:type owl:Class ;
+                                              rdfs:subClassOf <http://example.org/credit/CreditHistoryStatus> .
+
+
+###  http://example.org/credit/Applicant
+<http://example.org/credit/Applicant> rdf:type owl:Class ;
+                                      rdfs:subClassOf <http://example.org/credit/Person> .
+
+
+###  http://example.org/credit/BadRisk
+<http://example.org/credit/BadRisk> rdf:type owl:Class ;
+                                    rdfs:subClassOf <http://example.org/credit/CreditApplication> ;
+                                    owl:disjointWith <http://example.org/credit/GoodRisk> .
+
+
+###  http://example.org/credit/BankInstallmentPlan
+<http://example.org/credit/BankInstallmentPlan> rdf:type owl:Class ;
+                                                rdfs:subClassOf <http://example.org/credit/InstallmentPlanStatus> .
+
+
+###  http://example.org/credit/BusinessLoan
+<http://example.org/credit/BusinessLoan> rdf:type owl:Class ;
+                                         rdfs:subClassOf <http://example.org/credit/LoanPurpose> .
+
+
+###  http://example.org/credit/CarNewLoan
+<http://example.org/credit/CarNewLoan> rdf:type owl:Class ;
+                                       rdfs:subClassOf <http://example.org/credit/LoanPurpose> .
+
+
+###  http://example.org/credit/CarOrOtherProperty
+<http://example.org/credit/CarOrOtherProperty> rdf:type owl:Class ;
+                                               rdfs:subClassOf <http://example.org/credit/PropertyStatus> .
+
+
+###  http://example.org/credit/CarUsedLoan
+<http://example.org/credit/CarUsedLoan> rdf:type owl:Class ;
+                                        rdfs:subClassOf <http://example.org/credit/LoanPurpose> .
+
+
+###  http://example.org/credit/CheckingAccount
+<http://example.org/credit/CheckingAccount> rdf:type owl:Class .
+
+
+###  http://example.org/credit/CoApplicant
+<http://example.org/credit/CoApplicant> rdf:type owl:Class ;
+                                        rdfs:subClassOf <http://example.org/credit/OtherDebtorStatus> .
+
+
+###  http://example.org/credit/CounterfactualApplication
+<http://example.org/credit/CounterfactualApplication> rdf:type owl:Class ;
+                                                      rdfs:subClassOf <http://example.org/credit/CreditApplication> .
+
+
+###  http://example.org/credit/CreditApplication
+<http://example.org/credit/CreditApplication> rdf:type owl:Class .
+
+
+###  http://example.org/credit/CreditHistoryStatus
+<http://example.org/credit/CreditHistoryStatus> rdf:type owl:Class ;
+                                                rdfs:subClassOf <http://example.org/credit/Applicant> .
+
+
+###  http://example.org/credit/CriticalAccount
+<http://example.org/credit/CriticalAccount> rdf:type owl:Class ;
+                                            rdfs:subClassOf <http://example.org/credit/CreditHistoryStatus> .
+
+
+###  http://example.org/credit/DomesticApplianceLoan
+<http://example.org/credit/DomesticApplianceLoan> rdf:type owl:Class ;
+                                                  rdfs:subClassOf <http://example.org/credit/LoanPurpose> .
+
+
+###  http://example.org/credit/EducationLoan
+<http://example.org/credit/EducationLoan> rdf:type owl:Class ;
+                                          rdfs:subClassOf <http://example.org/credit/LoanPurpose> .
+
+
+###  http://example.org/credit/Employment1to4
+<http://example.org/credit/Employment1to4> rdf:type owl:Class ;
+                                           owl:equivalentClass [ owl:intersectionOf ( <http://example.org/credit/Applicant>
+                                                                                      [ rdf:type owl:Restriction ;
+                                                                                        owl:onProperty <http://example.org/credit/hasEmploymentYears> ;
+                                                                                        owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                             owl:onDatatype xsd:decimal ;
+                                                                                                             owl:withRestrictions ( [ xsd:minInclusive 1
+                                                                                                                                    ]
+                                                                                                                                    [ xsd:maxExclusive 4
+                                                                                                                                    ]
+                                                                                                                                  )
+                                                                                                           ]
+                                                                                      ]
+                                                                                    ) ;
+                                                                 rdf:type owl:Class
+                                                               ] ;
+                                           rdfs:subClassOf <http://example.org/credit/Applicant> .
+
+
+###  http://example.org/credit/Employment4to7
+<http://example.org/credit/Employment4to7> rdf:type owl:Class ;
+                                           owl:equivalentClass [ owl:intersectionOf ( <http://example.org/credit/Applicant>
+                                                                                      [ rdf:type owl:Restriction ;
+                                                                                        owl:onProperty <http://example.org/credit/hasEmploymentYears> ;
+                                                                                        owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                             owl:onDatatype xsd:decimal ;
+                                                                                                             owl:withRestrictions ( [ xsd:minInclusive 4
+                                                                                                                                    ]
+                                                                                                                                    [ xsd:maxExclusive 7
+                                                                                                                                    ]
+                                                                                                                                  )
+                                                                                                           ]
+                                                                                      ]
+                                                                                    ) ;
+                                                                 rdf:type owl:Class
+                                                               ] ;
+                                           rdfs:subClassOf <http://example.org/credit/Applicant> .
+
+
+###  http://example.org/credit/Employment7Plus
+<http://example.org/credit/Employment7Plus> rdf:type owl:Class ;
+                                            owl:equivalentClass [ owl:intersectionOf ( <http://example.org/credit/Applicant>
+                                                                                       [ rdf:type owl:Restriction ;
+                                                                                         owl:onProperty <http://example.org/credit/hasEmploymentYears> ;
+                                                                                         owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                              owl:onDatatype xsd:decimal ;
+                                                                                                              owl:withRestrictions ( [ xsd:minInclusive 7
+                                                                                                                                     ]
+                                                                                                                                   )
+                                                                                                            ]
+                                                                                       ]
+                                                                                     ) ;
+                                                                  rdf:type owl:Class
+                                                                ] ;
+                                            rdfs:subClassOf <http://example.org/credit/Applicant> .
+
+
+###  http://example.org/credit/EmploymentUnder1
+<http://example.org/credit/EmploymentUnder1> rdf:type owl:Class ;
+                                             owl:equivalentClass [ owl:intersectionOf ( <http://example.org/credit/Applicant>
+                                                                                        [ rdf:type owl:Restriction ;
+                                                                                          owl:onProperty <http://example.org/credit/hasEmploymentYears> ;
+                                                                                          owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                               owl:onDatatype xsd:decimal ;
+                                                                                                               owl:withRestrictions ( [ xsd:maxExclusive 1
+                                                                                                                                      ]
+                                                                                                                                    )
+                                                                                                             ]
+                                                                                        ]
+                                                                                      ) ;
+                                                                   rdf:type owl:Class
+                                                                 ] ;
+                                             rdfs:subClassOf <http://example.org/credit/Applicant> .
+
+
+###  http://example.org/credit/ExistingPaidDuly
+<http://example.org/credit/ExistingPaidDuly> rdf:type owl:Class ;
+                                             rdfs:subClassOf <http://example.org/credit/CreditHistoryStatus> .
+
+
+###  http://example.org/credit/FemaleDivorcedSeparatedMarried
+<http://example.org/credit/FemaleDivorcedSeparatedMarried> rdf:type owl:Class ;
+                                                           rdfs:subClassOf <http://example.org/credit/PersonalStatusSex> .
+
+
+###  http://example.org/credit/FemaleSingle
+<http://example.org/credit/FemaleSingle> rdf:type owl:Class ;
+                                         rdfs:subClassOf <http://example.org/credit/PersonalStatusSex> .
+
+
+###  http://example.org/credit/FurnitureLoan
+<http://example.org/credit/FurnitureLoan> rdf:type owl:Class ;
+                                          rdfs:subClassOf <http://example.org/credit/LoanPurpose> .
+
+
+###  http://example.org/credit/GoodRisk
+<http://example.org/credit/GoodRisk> rdf:type owl:Class ;
+                                     rdfs:subClassOf <http://example.org/credit/CreditApplication> .
+
+
+###  http://example.org/credit/Guarantor
+<http://example.org/credit/Guarantor> rdf:type owl:Class ;
+                                      rdfs:subClassOf <http://example.org/credit/OtherDebtorStatus> .
+
+
+###  http://example.org/credit/HealthyChecking
+<http://example.org/credit/HealthyChecking> rdf:type owl:Class ;
+                                            owl:equivalentClass [ owl:intersectionOf ( <http://example.org/credit/CheckingAccount>
+                                                                                       [ rdf:type owl:Restriction ;
+                                                                                         owl:onProperty <http://example.org/credit/hasBalance> ;
+                                                                                         owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                              owl:onDatatype xsd:decimal ;
+                                                                                                              owl:withRestrictions ( [ xsd:minInclusive 200
+                                                                                                                                     ]
+                                                                                                                                   )
+                                                                                                            ]
+                                                                                       ]
+                                                                                     ) ;
+                                                                  rdf:type owl:Class
+                                                                ] ;
+                                            rdfs:subClassOf <http://example.org/credit/CheckingAccount> .
+
+
+###  http://example.org/credit/HomeOwner
+<http://example.org/credit/HomeOwner> rdf:type owl:Class ;
+                                      rdfs:subClassOf <http://example.org/credit/HousingStatus> .
+
+
+###  http://example.org/credit/HousingStatus
+<http://example.org/credit/HousingStatus> rdf:type owl:Class ;
+                                          rdfs:subClassOf <http://example.org/credit/Applicant> .
+
+
+###  http://example.org/credit/InstallmentPlanStatus
+<http://example.org/credit/InstallmentPlanStatus> rdf:type owl:Class ;
+                                                  rdfs:subClassOf <http://example.org/credit/Applicant> .
+
+
+###  http://example.org/credit/JobStatus
+<http://example.org/credit/JobStatus> rdf:type owl:Class ;
+                                      rdfs:subClassOf <http://example.org/credit/Applicant> .
+
+
+###  http://example.org/credit/LargeSavings
+<http://example.org/credit/LargeSavings> rdf:type owl:Class ;
+                                         owl:equivalentClass [ owl:intersectionOf ( <http://example.org/credit/Applicant>
+                                                                                    [ rdf:type owl:Restriction ;
+                                                                                      owl:onProperty <http://example.org/credit/hasSavings> ;
+                                                                                      owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                           owl:onDatatype xsd:decimal ;
+                                                                                                           owl:withRestrictions ( [ xsd:minInclusive 1000
+                                                                                                                                  ]
+                                                                                                                                )
+                                                                                                         ]
+                                                                                    ]
+                                                                                  ) ;
+                                                               rdf:type owl:Class
+                                                             ] ;
+                                         rdfs:subClassOf <http://example.org/credit/Applicant> .
+
+
+###  http://example.org/credit/LoanPurpose
+<http://example.org/credit/LoanPurpose> rdf:type owl:Class ;
+                                        rdfs:subClassOf <http://example.org/credit/CreditApplication> .
+
+
+###  http://example.org/credit/LowChecking
+<http://example.org/credit/LowChecking> rdf:type owl:Class ;
+                                        owl:equivalentClass [ owl:intersectionOf ( <http://example.org/credit/CheckingAccount>
+                                                                                   [ rdf:type owl:Restriction ;
+                                                                                     owl:onProperty <http://example.org/credit/hasBalance> ;
+                                                                                     owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                          owl:onDatatype xsd:decimal ;
+                                                                                                          owl:withRestrictions ( [ xsd:minInclusive 0
+                                                                                                                                 ]
+                                                                                                                                 [ xsd:maxExclusive 200
+                                                                                                                                 ]
+                                                                                                                               )
+                                                                                                        ]
+                                                                                   ]
+                                                                                 ) ;
+                                                              rdf:type owl:Class
+                                                            ] ;
+                                        rdfs:subClassOf <http://example.org/credit/CheckingAccount> .
+
+
+###  http://example.org/credit/MaleDivorcedSeparated
+<http://example.org/credit/MaleDivorcedSeparated> rdf:type owl:Class ;
+                                                  rdfs:subClassOf <http://example.org/credit/PersonalStatusSex> .
+
+
+###  http://example.org/credit/MaleMarriedWidowed
+<http://example.org/credit/MaleMarriedWidowed> rdf:type owl:Class ;
+                                               rdfs:subClassOf <http://example.org/credit/PersonalStatusSex> .
+
+
+###  http://example.org/credit/MaleSingle
+<http://example.org/credit/MaleSingle> rdf:type owl:Class ;
+                                       rdfs:subClassOf <http://example.org/credit/PersonalStatusSex> .
+
+
+###  http://example.org/credit/ManagementOrHighlyQualified
+<http://example.org/credit/ManagementOrHighlyQualified> rdf:type owl:Class ;
+                                                        rdfs:subClassOf <http://example.org/credit/JobStatus> .
+
+
+###  http://example.org/credit/MediumSavings
+<http://example.org/credit/MediumSavings> rdf:type owl:Class ;
+                                          owl:equivalentClass [ owl:intersectionOf ( <http://example.org/credit/Applicant>
+                                                                                     [ rdf:type owl:Restriction ;
+                                                                                       owl:onProperty <http://example.org/credit/hasSavings> ;
+                                                                                       owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                            owl:onDatatype xsd:decimal ;
+                                                                                                            owl:withRestrictions ( [ xsd:minInclusive 500
+                                                                                                                                   ]
+                                                                                                                                   [ xsd:maxExclusive 1000
+                                                                                                                                   ]
+                                                                                                                                 )
+                                                                                                          ]
+                                                                                     ]
+                                                                                   ) ;
+                                                                rdf:type owl:Class
+                                                              ] ;
+                                          rdfs:subClassOf <http://example.org/credit/Applicant> .
+
+
+###  http://example.org/credit/Minor
+<http://example.org/credit/Minor> rdf:type owl:Class ;
+                                  owl:equivalentClass [ owl:intersectionOf ( <http://example.org/credit/Person>
+                                                                             [ rdf:type owl:Restriction ;
+                                                                               owl:onProperty <http://example.org/credit/hasAge> ;
+                                                                               owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                    owl:onDatatype xsd:integer ;
+                                                                                                    owl:withRestrictions ( [ xsd:maxExclusive 18
+                                                                                                                           ]
+                                                                                                                         )
+                                                                                                  ]
+                                                                             ]
+                                                                           ) ;
+                                                        rdf:type owl:Class
+                                                      ] ;
+                                  rdfs:subClassOf <http://example.org/credit/Person> .
+
+
+###  http://example.org/credit/ModestSavings
+<http://example.org/credit/ModestSavings> rdf:type owl:Class ;
+                                          owl:equivalentClass [ owl:intersectionOf ( <http://example.org/credit/Applicant>
+                                                                                     [ rdf:type owl:Restriction ;
+                                                                                       owl:onProperty <http://example.org/credit/hasSavings> ;
+                                                                                       owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                            owl:onDatatype xsd:decimal ;
+                                                                                                            owl:withRestrictions ( [ xsd:minInclusive 100
+                                                                                                                                   ]
+                                                                                                                                   [ xsd:maxExclusive 500
+                                                                                                                                   ]
+                                                                                                                                 )
+                                                                                                          ]
+                                                                                     ]
+                                                                                   ) ;
+                                                                rdf:type owl:Class
+                                                              ] ;
+                                          rdfs:subClassOf <http://example.org/credit/Applicant> .
+
+
+###  http://example.org/credit/NoChecking
+<http://example.org/credit/NoChecking> rdf:type owl:Class ;
+                                       rdfs:subClassOf <http://example.org/credit/Applicant> .
+
+
+###  http://example.org/credit/NoCreditsOrAllPaid
+<http://example.org/credit/NoCreditsOrAllPaid> rdf:type owl:Class ;
+                                               rdfs:subClassOf <http://example.org/credit/CreditHistoryStatus> .
+
+
+###  http://example.org/credit/NoInstallmentPlan
+<http://example.org/credit/NoInstallmentPlan> rdf:type owl:Class ;
+                                              rdfs:subClassOf <http://example.org/credit/InstallmentPlanStatus> .
+
+
+###  http://example.org/credit/NoOtherDebtor
+<http://example.org/credit/NoOtherDebtor> rdf:type owl:Class ;
+                                          rdfs:subClassOf <http://example.org/credit/OtherDebtorStatus> .
+
+
+###  http://example.org/credit/OtherDebtorStatus
+<http://example.org/credit/OtherDebtorStatus> rdf:type owl:Class ;
+                                              rdfs:subClassOf <http://example.org/credit/Applicant> .
+
+
+###  http://example.org/credit/OtherPurposeLoan
+<http://example.org/credit/OtherPurposeLoan> rdf:type owl:Class ;
+                                             rdfs:subClassOf <http://example.org/credit/LoanPurpose> .
+
+
+###  http://example.org/credit/OverdrawnChecking
+<http://example.org/credit/OverdrawnChecking> rdf:type owl:Class ;
+                                              owl:equivalentClass [ owl:intersectionOf ( <http://example.org/credit/CheckingAccount>
+                                                                                         [ rdf:type owl:Restriction ;
+                                                                                           owl:onProperty <http://example.org/credit/hasBalance> ;
+                                                                                           owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                                owl:onDatatype xsd:decimal ;
+                                                                                                                owl:withRestrictions ( [ xsd:maxExclusive 0
+                                                                                                                                       ]
+                                                                                                                                     )
+                                                                                                              ]
+                                                                                         ]
+                                                                                       ) ;
+                                                                    rdf:type owl:Class
+                                                                  ] ;
+                                              rdfs:subClassOf <http://example.org/credit/CheckingAccount> .
+
+
+###  http://example.org/credit/PastDelay
+<http://example.org/credit/PastDelay> rdf:type owl:Class ;
+                                      rdfs:subClassOf <http://example.org/credit/CreditHistoryStatus> .
+
+
+###  http://example.org/credit/Person
+<http://example.org/credit/Person> rdf:type owl:Class .
+
+
+###  http://example.org/credit/PersonalStatusSex
+<http://example.org/credit/PersonalStatusSex> rdf:type owl:Class ;
+                                              rdfs:subClassOf <http://example.org/credit/Applicant> .
+
+
+###  http://example.org/credit/PropertyStatus
+<http://example.org/credit/PropertyStatus> rdf:type owl:Class ;
+                                           rdfs:subClassOf <http://example.org/credit/Applicant> .
+
+
+###  http://example.org/credit/RadioTVLoan
+<http://example.org/credit/RadioTVLoan> rdf:type owl:Class ;
+                                        rdfs:subClassOf <http://example.org/credit/LoanPurpose> .
+
+
+###  http://example.org/credit/RealEstateProperty
+<http://example.org/credit/RealEstateProperty> rdf:type owl:Class ;
+                                               rdfs:subClassOf <http://example.org/credit/PropertyStatus> .
+
+
+###  http://example.org/credit/RentFreeResident
+<http://example.org/credit/RentFreeResident> rdf:type owl:Class ;
+                                             rdfs:subClassOf <http://example.org/credit/HousingStatus> .
+
+
+###  http://example.org/credit/Renter
+<http://example.org/credit/Renter> rdf:type owl:Class ;
+                                   rdfs:subClassOf <http://example.org/credit/HousingStatus> .
+
+
+###  http://example.org/credit/RepairsLoan
+<http://example.org/credit/RepairsLoan> rdf:type owl:Class ;
+                                        rdfs:subClassOf <http://example.org/credit/LoanPurpose> .
+
+
+###  http://example.org/credit/RetrainingLoan
+<http://example.org/credit/RetrainingLoan> rdf:type owl:Class ;
+                                           rdfs:subClassOf <http://example.org/credit/LoanPurpose> .
+
+
+###  http://example.org/credit/SavingsOrInsuranceProperty
+<http://example.org/credit/SavingsOrInsuranceProperty> rdf:type owl:Class ;
+                                                       rdfs:subClassOf <http://example.org/credit/PropertyStatus> .
+
+
+###  http://example.org/credit/Senior
+<http://example.org/credit/Senior> rdf:type owl:Class ;
+                                   owl:equivalentClass [ owl:intersectionOf ( <http://example.org/credit/Person>
+                                                                              [ rdf:type owl:Restriction ;
+                                                                                owl:onProperty <http://example.org/credit/hasAge> ;
+                                                                                owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                     owl:onDatatype xsd:integer ;
+                                                                                                     owl:withRestrictions ( [ xsd:minInclusive 65
+                                                                                                                            ]
+                                                                                                                          )
+                                                                                                   ]
+                                                                              ]
+                                                                            ) ;
+                                                         rdf:type owl:Class
+                                                       ] ;
+                                   rdfs:subClassOf <http://example.org/credit/Adult> ,
+                                                   <http://example.org/credit/Person> .
+
+
+###  http://example.org/credit/SkilledEmployee
+<http://example.org/credit/SkilledEmployee> rdf:type owl:Class ;
+                                            rdfs:subClassOf <http://example.org/credit/JobStatus> .
+
+
+###  http://example.org/credit/SmallSavings
+<http://example.org/credit/SmallSavings> rdf:type owl:Class ;
+                                         owl:equivalentClass [ owl:intersectionOf ( <http://example.org/credit/Applicant>
+                                                                                    [ rdf:type owl:Restriction ;
+                                                                                      owl:onProperty <http://example.org/credit/hasSavings> ;
+                                                                                      owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                           owl:onDatatype xsd:decimal ;
+                                                                                                           owl:withRestrictions ( [ xsd:maxExclusive 100
+                                                                                                                                  ]
+                                                                                                                                )
+                                                                                                         ]
+                                                                                    ]
+                                                                                  ) ;
+                                                               rdf:type owl:Class
+                                                             ] ;
+                                         rdfs:subClassOf <http://example.org/credit/Applicant> .
+
+
+###  http://example.org/credit/StoreInstallmentPlan
+<http://example.org/credit/StoreInstallmentPlan> rdf:type owl:Class ;
+                                                 rdfs:subClassOf <http://example.org/credit/InstallmentPlanStatus> .
+
+
+###  http://example.org/credit/Unemployed
+<http://example.org/credit/Unemployed> rdf:type owl:Class ;
+                                       rdfs:subClassOf <http://example.org/credit/Applicant> .
+
+
+###  http://example.org/credit/UnknownProperty
+<http://example.org/credit/UnknownProperty> rdf:type owl:Class ;
+                                            rdfs:subClassOf <http://example.org/credit/PropertyStatus> .
+
+
+###  http://example.org/credit/UnknownSavings
+<http://example.org/credit/UnknownSavings> rdf:type owl:Class ;
+                                           rdfs:subClassOf <http://example.org/credit/Applicant> .
+
+
+###  http://example.org/credit/UnskilledNonResident
+<http://example.org/credit/UnskilledNonResident> rdf:type owl:Class ;
+                                                 rdfs:subClassOf <http://example.org/credit/JobStatus> .
+
+
+###  http://example.org/credit/UnskilledResident
+<http://example.org/credit/UnskilledResident> rdf:type owl:Class ;
+                                              rdfs:subClassOf <http://example.org/credit/JobStatus> .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://example.org/credit/acct1
+<http://example.org/credit/acct1> rdf:type owl:NamedIndividual ,
+                                           <http://example.org/credit/CheckingAccount> ;
+                                  <http://example.org/credit/hasBalance> 150 .
+
+
+###  http://example.org/credit/app1
+<http://example.org/credit/app1> rdf:type owl:NamedIndividual ,
+                                          <http://example.org/credit/Applicant> ;
+                                 <http://example.org/credit/hasSavings> 700 .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ owl:intersectionOf ( <http://example.org/credit/Applicant>
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty <http://example.org/credit/hasEmploymentYears> ;
+                         owl:someValuesFrom xsd:decimal
+                       ]
+                     ) ;
+  rdf:type owl:Class ;
+  rdfs:subClassOf [ rdf:type owl:Class ;
+                    owl:unionOf ( <http://example.org/credit/Employment1to4>
+                                  <http://example.org/credit/Employment4to7>
+                                  <http://example.org/credit/Employment7Plus>
+                                  <http://example.org/credit/EmploymentUnder1>
+                                )
+                  ]
+] .
+
+
+[ owl:intersectionOf ( <http://example.org/credit/Applicant>
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty <http://example.org/credit/hasSavings> ;
+                         owl:someValuesFrom xsd:decimal
+                       ]
+                     ) ;
+  rdf:type owl:Class ;
+  rdfs:subClassOf [ rdf:type owl:Class ;
+                    owl:unionOf ( <http://example.org/credit/LargeSavings>
+                                  <http://example.org/credit/MediumSavings>
+                                  <http://example.org/credit/ModestSavings>
+                                  <http://example.org/credit/SmallSavings>
+                                )
+                  ]
+] .
+
+
+[ owl:intersectionOf ( <http://example.org/credit/CheckingAccount>
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty <http://example.org/credit/hasBalance> ;
+                         owl:someValuesFrom xsd:decimal
+                       ]
+                     ) ;
+  rdf:type owl:Class ;
+  rdfs:subClassOf [ rdf:type owl:Class ;
+                    owl:unionOf ( <http://example.org/credit/HealthyChecking>
+                                  <http://example.org/credit/LowChecking>
+                                  <http://example.org/credit/OverdrawnChecking>
+                                )
+                  ]
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( <http://example.org/credit/AllPaidAtThisBank>
+                <http://example.org/credit/CriticalAccount>
+                <http://example.org/credit/ExistingPaidDuly>
+                <http://example.org/credit/NoCreditsOrAllPaid>
+                <http://example.org/credit/PastDelay>
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( <http://example.org/credit/BankInstallmentPlan>
+                <http://example.org/credit/NoInstallmentPlan>
+                <http://example.org/credit/StoreInstallmentPlan>
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( <http://example.org/credit/BusinessLoan>
+                <http://example.org/credit/CarNewLoan>
+                <http://example.org/credit/CarUsedLoan>
+                <http://example.org/credit/DomesticApplianceLoan>
+                <http://example.org/credit/EducationLoan>
+                <http://example.org/credit/FurnitureLoan>
+                <http://example.org/credit/OtherPurposeLoan>
+                <http://example.org/credit/RadioTVLoan>
+                <http://example.org/credit/RepairsLoan>
+                <http://example.org/credit/RetrainingLoan>
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( <http://example.org/credit/CarOrOtherProperty>
+                <http://example.org/credit/RealEstateProperty>
+                <http://example.org/credit/SavingsOrInsuranceProperty>
+                <http://example.org/credit/UnknownProperty>
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( <http://example.org/credit/CheckingAccount>
+                <http://example.org/credit/CreditApplication>
+                <http://example.org/credit/Person>
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( <http://example.org/credit/CoApplicant>
+                <http://example.org/credit/Guarantor>
+                <http://example.org/credit/NoOtherDebtor>
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( <http://example.org/credit/Employment1to4>
+                <http://example.org/credit/Employment4to7>
+                <http://example.org/credit/Employment7Plus>
+                <http://example.org/credit/EmploymentUnder1>
+                <http://example.org/credit/Unemployed>
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( <http://example.org/credit/FemaleDivorcedSeparatedMarried>
+                <http://example.org/credit/FemaleSingle>
+                <http://example.org/credit/MaleDivorcedSeparated>
+                <http://example.org/credit/MaleMarriedWidowed>
+                <http://example.org/credit/MaleSingle>
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( <http://example.org/credit/HealthyChecking>
+                <http://example.org/credit/LowChecking>
+                <http://example.org/credit/NoChecking>
+                <http://example.org/credit/OverdrawnChecking>
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( <http://example.org/credit/HomeOwner>
+                <http://example.org/credit/RentFreeResident>
+                <http://example.org/credit/Renter>
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( <http://example.org/credit/LargeSavings>
+                <http://example.org/credit/MediumSavings>
+                <http://example.org/credit/ModestSavings>
+                <http://example.org/credit/SmallSavings>
+                <http://example.org/credit/UnknownSavings>
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( <http://example.org/credit/ManagementOrHighlyQualified>
+                <http://example.org/credit/SkilledEmployee>
+                <http://example.org/credit/UnskilledNonResident>
+                <http://example.org/credit/UnskilledResident>
+              )
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
